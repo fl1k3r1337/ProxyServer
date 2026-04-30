@@ -1,16 +1,21 @@
-from ProxyServer import ProxyServer
-from Logger import Logger
+import asyncio
+from logging import DEBUG
+
+from proxy_server import ProxyServer
+from logger import setup_logger
 
 
 def main():
-    logger = Logger(level=1)
+    logger = setup_logger(level=DEBUG)
     config = {}
-    proxy: ProxyServer.ProxyServer = ProxyServer(config, logger)
+    proxy = ProxyServer(config, logger)
+
     try:
-        proxy.start("127.0.0.1", 8081)
+        logger.info("Запуск прокси-сервера...")
+        asyncio.run(proxy.start("127.0.0.1", 8081))
     except KeyboardInterrupt:
-        print("\nStopping server...")
-        proxy.stop()
+        logger.warning("Сервер остановлен пользователем.")
+        # proxy.stop()
 
 
 if __name__ == "__main__":

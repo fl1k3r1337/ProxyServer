@@ -1,0 +1,16 @@
+# Python bytecode
+__pycache__/
+
+# Логи
+*.log
+
+# Окружение и настройки IDE
+.venv/
+venv/
+env/
+.env
+.vscode/
+.idea/
+
+# Система
+.DS_Store
